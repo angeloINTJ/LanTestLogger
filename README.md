@@ -1,8 +1,18 @@
-# LanTestLogger v2.0
+# LanTestLogger v2.1
 
 **MAC address spoofer and WiFi diagnostic tool for Raspberry Pi Pico W.**
 
 Tests random and targeted MAC addresses against a WiFi network to detect MAC filtering and blocking at every layer. Features 9-phase connection diagnostics, multi-vendor OUI profiles, post-connection connectivity tests, blacklist policy detection, dual-core web dashboard with live event log, captive portal with internet simulation, TCP/MQTT remote access, and Bluetooth SPP.
+
+---
+
+## What's New in v2.1
+
+- **Real manufacturer identification** — a tested MAC now shows the vendor from the IEEE OUI registry (39,434 prefixes), by binary search over a sorted table in LittleFS. This is lookup of a captured address, separate from the ten spoofing profiles below.
+- **Optional RAM cache** — `oui ram on` holds the 115 KB prefix table in RAM for faster lookups.
+- **Full vendor names** — with the optional 977 KB `ouinames.dat` on the device, the full name is shown, not just the prefix.
+- **New commands** — `oui info` (database status), `oui ram on`/`off`, and `uploadoui <filename> <size>` (receive a database file over serial).
+- **Helper scripts** — `generate_oui_db.py` builds the database from the IEEE list; `upload_oui.py` sends the files to the Pico.
 
 ---
 
@@ -134,6 +144,9 @@ char config_ap_pass[64] = "12345678";
 | `oui list` | List all 10 OUI profiles (Generico, Apple, Samsung, Intel, Broadcom, Qualcomm, Xiaomi, Huawei, Nvidia, Realtek) |
 | `oui <name>` | Select vendor profile (e.g., `oui Apple`) |
 | `oui all` | Rotate mode: cycles through all OUIs |
+| `oui info` | IEEE OUI database status: entry count, cache mode, a sample lookup |
+| `oui ram on` / `oui ram off` | Hold the 115 KB prefix table in RAM, or not |
+| `uploadoui <filename> <size>` | Receive an OUI database file over serial |
 
 ### AP Mode
 | Command | Description |
